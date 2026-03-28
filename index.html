@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poker AI Pro — Study Smarter. Print Harder.</title>
+    <meta name="description" content="AI-powered poker study and performance toolkit with hand analysis, bankroll tools, range trainer, and solver-inspired workflows." />
+    <meta property="og:title" content="Poker AI Pro" />
+    <meta property="og:description" content="A faster, sharper poker AI workspace with expert tools built in." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og-image.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      window.POSTHOG_KEY = window.POSTHOG_KEY || "";
+      window.POSTHOG_HOST = window.POSTHOG_HOST || "https://eu.i.posthog.com";
+    </script>
+    <script>
+      if (window.POSTHOG_KEY) {
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once register register_once unregister reset group set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing start_session_replay stop_session_replay".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init(window.POSTHOG_KEY, { api_host: window.POSTHOG_HOST, person_profiles: 'identified_only', capture_pageview: true, capture_pageleave: true });
+      }
+    </script>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header class="topbar">
+      <div class="brand">♠ Poker AI Pro</div>
+      <nav>
+        <a href="#tools">Tools</a>
+        <a href="#compare">Compare</a>
+        <a href="#coach">AI Coach</a>
+        <a href="#deploy">Deploy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Built to beat generic poker training sites</span>
+          <h1>Study faster, fix leaks earlier, and turn hand history chaos into clear decisions.</h1>
+          <p class="lede">Solver-inspired workflows, instant calculators, AI hand breakdowns, session review, and analytics-ready growth tooling in one sharp web app.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#coach">Open AI Coach</a>
+            <a class="btn btn-secondary" href="#tools">See expert tools</a>
+          </div>
+          <div class="metrics">
+            <div><strong>8</strong><span>expert tools</span></div>
+            <div><strong>0</strong><span>backend required</span></div>
+            <div><strong>Fast</strong><span>GitHub Pages deploy</span></div>
+          </div>
+        </div>
+        <div class="hero-card glass">
+          <h3>Why this is better</h3>
+          <ul>
+            <li>Combines coach, calculators, prompts, and session notes</li>
+            <li>Bring-your-own AI key, stored locally in browser only</li>
+            <li>PostHog-ready from day one</li>
+            <li>Clean, modern UI instead of course-store bloat</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="compare" class="section">
+        <div class="section-head">
+          <span class="eyebrow">Competitor research</span>
+          <h2>What others do well — and where they leave money on the table</h2>
+        </div>
+        <div class="compare-grid">
+          <article class="glass compare-card">
+            <h3>GTO Wizard</h3>
+            <p>Massive solver library, training, reports, and analysis depth.</p>
+            <strong>Weak spot:</strong>
+            <p>Can feel heavyweight and overwhelming when you just want fast practical review.</p>
+          </article>
+          <article class="glass compare-card">
+            <h3>PokerSnowie</h3>
+            <p>Strong AI brand and accessible preflop guidance.</p>
+            <strong>Weak spot:</strong>
+            <p>Feels more product-led than workflow-led; fewer modern performance and note-taking touches.</p>
+          </article>
+          <article class="glass compare-card">
+            <h3>PokerCoaching / Upswing</h3>
+            <p>Great education, community, and structured learning.</p>
+            <strong>Weak spot:</strong>
+            <p>Heavy on content, lighter on instantly usable interactive tooling.</p>
+          </article>
+          <article class="glass compare-card accent-card">
+            <h3>Poker AI Pro</h3>
+            <p>Built around decisions per minute: analyze a hand, calculate equity, track bankroll, save notes, and iterate with AI.</p>
+            <strong>Edge:</strong>
+            <p>Sharper workflow for grinders who want practical leverage, not just a content warehouse.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tools" class="section tools-grid">
+        <div class="section-head full-width">
+          <span class="eyebrow">Pro / expert tools</span>
+          <h2>Everything critical is built in</h2>
+        </div>
+
+        <article class="tool glass">
+          <h3>Pot Odds + Required Equity</h3>
+          <label>Call amount <input id="callAmount" type="number" min="0" step="0.01" value="25" /></label>
+          <label>Pot before call <input id="potSize" type="number" min="0" step="0.01" value="75" /></label>
+          <div class="result" id="potOddsResult"></div>
+        </article>
+
+        <article class="tool glass">
+          <h3>Outs → Approx Equity</h3>
+          <label>Outs <input id="outs" type="number" min="0" max="20" step="1" value="9" /></label>
+          <label>Cards to come
+            <select id="streetsLeft">
+              <option value="2">Turn + River</option>
+              <option value="1">River only</option>
+            </select>
+          </label>
+          <div class="result" id="outsResult"></div>
+        </article>
+
+        <article class="tool glass">
+          <h3>Bankroll Planner</h3>
+          <label>Bankroll (€) <input id="bankroll" type="number" min="0" step="1" value="2500" /></label>
+          <label>Buy-in per tournament/cash shot (€) <input id="buyin" type="number" min="1" step="1" value="25" /></label>
+          <div class="result" id="bankrollResult"></div>
+        </article>
+
+        <article class="tool glass">
+          <h3>Session EV Tracker</h3>
+          <label>Hands played <input id="handsPlayed" type="number" min="0" step="1" value="1200" /></label>
+          <label>bb/100 winrate <input id="bb100" type="number" step="0.1" value="4.5" /></label>
+          <label>Big blind (€) <input id="bigBlind" type="number" min="0" step="0.01" value="0.5" /></label>
+          <div class="result" id="evResult"></div>
+        </article>
+
+        <article class="tool glass range-tool">
+          <h3>Range Matrix</h3>
+          <p class="muted">Quick visual starting-hand reference. Premium trainers hide this behind clutter — this doesn’t.</p>
+          <div id="rangeMatrix" class="range-matrix"></div>
+        </article>
+
+        <article class="tool glass notes-tool">
+          <h3>Study Notes</h3>
+          <textarea id="studyNotes" rows="8" placeholder="Write leaks, exploit notes, pool reads, preflop reminders..."></textarea>
+          <div class="inline-actions">
+            <button class="btn btn-secondary" id="saveNotes">Save locally</button>
+            <button class="btn btn-secondary" id="clearNotes">Clear</button>
+          </div>
+          <div class="result" id="notesStatus"></div>
+        </article>
+      </section>
+
+      <section id="coach" class="section coach-layout">
+        <div class="section-head full-width">
+          <span class="eyebrow">AI coach</span>
+          <h2>Paste a hand. Get a clean breakdown.</h2>
+        </div>
+        <article class="glass coach-panel">
+          <label>OpenAI-compatible API key (stored only in your browser)
+            <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          </label>
+          <label>Model
+            <input id="model" type="text" value="gpt-4o-mini" />
+          </label>
+          <label>Hand history / spot
+            <textarea id="handInput" rows="12" placeholder="Example: 100bb cash. BTN opens 2.5bb, BB calls. Flop K♠ 8♠ 4♦ ..."></textarea>
+          </label>
+          <label>Focus
+            <select id="analysisFocus">
+              <option value="balanced">Balanced line</option>
+              <option value="exploit">Exploit vs pool</option>
+              <option value="tournament">Tournament ICM-ish lens</option>
+              <option value="cash">Cash game max EV</option>
+            </select>
+          </label>
+          <div class="inline-actions">
+            <button class="btn btn-primary" id="analyzeBtn">Analyze hand</button>
+            <button class="btn btn-secondary" id="demoBtn">Load demo</button>
+          </div>
+        </article>
+        <article class="glass output-panel">
+          <h3>Coach Output</h3>
+          <pre id="coachOutput">No analysis yet.</pre>
+        </article>
+      </section>
+
+      <section id="deploy" class="section deploy-panel glass">
+        <span class="eyebrow">Analytics + deployment</span>
+        <h2>Ready for growth from day one</h2>
+        <ul>
+          <li>PostHog hook is already wired. Set <code>window.POSTHOG_KEY</code> and optional host.</li>
+          <li>Static site architecture = cheap, fast, robust deploys.</li>
+          <li>Can be upgraded later to full auth, real hand history ingestion, or solver APIs.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for grinders who prefer signal over fluff.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
